@@ -6,4 +6,6 @@ search: false
 @charset "utf-8";
 
 @import "minimal-mistakes/skins/{{ site.minimal_mistakes_skin | default: 'default' }}"; // skin
-@import "minimal-mistakes"; // main partials
+@import "custom/variables"; // site variable overrides (_sass/custom/_variables.scss)
+@import "minimal-mistakes"; // theme partials (from remote_theme)
+@import "custom/overrides"; // site style overrides (_sass/custom/_overrides.scss)
