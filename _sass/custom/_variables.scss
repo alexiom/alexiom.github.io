@@ -1,0 +1,28 @@
+/* ==========================================================================
+   Site variable overrides
+   Loaded after the skin and before the theme, so these win over the theme's
+   `!default` values without editing the theme itself.
+   ========================================================================== */
+
+/* slightly larger small type sizes (theme: 0.75em / 0.6875em) */
+$type-size-6: 0.8em !default; // ~13px
+$type-size-7: 0.75em !default; // ~12px
+
+/* remember whether the skin chose its own link colours */
+$_skin-sets-link-hover: global-variable-exists(link-color-hover);
+$_skin-sets-link-visited: global-variable-exists(link-color-visited);
+
+/* pull in the rest of the theme defaults so they can be referenced below */
+@import "minimal-mistakes/variables";
+
+/* link hover/visited colours lean toward the primary colour */
+@if not $_skin-sets-link-hover {
+  $link-color-hover: mix($primary-color, $link-color, 25%) !global;
+}
+@if not $_skin-sets-link-visited {
+  $link-color-visited: mix($primary-color, $link-color, 50%) !global;
+}
+
+/* new variables used by the custom skins and overrides */
+$masthead-background-color: $background-color !default;
+$marker-color: $primary-color !default;

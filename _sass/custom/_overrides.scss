@@ -1,0 +1,371 @@
+/* ==========================================================================
+   Site style overrides
+   Loaded after the Minimal Mistakes theme. Everything that customises the
+   theme's look lives here, so the theme itself can be upgraded untouched.
+   ========================================================================== */
+
+/*
+   Buttons
+   ========================================================================== */
+
+.btn {
+  /* primary buttons use the secondary colour */
+  &--primary {
+    @include yiq-contrasted($secondary-color);
+
+    &:visited {
+      @include yiq-contrasted($secondary-color);
+    }
+
+    &:hover {
+      @include yiq-contrasted(mix(#000, $secondary-color, 20%));
+    }
+  }
+
+  /* secondary-coloured button that blends toward the link colour on hover */
+  &--primary-secondary {
+    @include yiq-contrasted($secondary-color);
+
+    &:visited {
+      @include yiq-contrasted($secondary-color);
+    }
+
+    &:hover {
+      @include yiq-contrasted(mix($link-color, $secondary-color, 50%));
+    }
+  }
+
+  /* extra small button */
+  &--x-small {
+    font-size: $type-size-8;
+  }
+
+  &--half {
+    padding: 0.25em 0.5em;
+  }
+}
+
+/*
+   Masthead & navigation
+   ========================================================================== */
+
+.masthead {
+  border-bottom: 1px solid $masthead-background-color;
+  background: $masthead-background-color;
+
+  &__inner-wrap {
+    padding: 0.75em;
+  }
+}
+
+.breadcrumbs ol {
+  font-weight: bold;
+}
+
+.greedy-nav {
+  background: $masthead-background-color;
+
+  .visible-links a:before {
+    background: $masthead-link-color-hover;
+  }
+
+  .hidden-links {
+    background: $masthead-background-color;
+
+    a {
+      color: $masthead-link-color !important;
+    }
+  }
+}
+
+.navicon,
+.navicon::before,
+.navicon::after {
+  background: $masthead-link-color;
+}
+
+.nav__list {
+  @include breakpoint(max-width $large - 1px) {
+    ul {
+      margin-bottom: 0;
+    }
+  }
+}
+
+.nav__title {
+  padding: 0 0.75rem;
+}
+
+/*
+   Footer
+   ========================================================================== */
+
+/* hide the "Follow" links row */
+.page__footer-follow {
+  display: none;
+}
+
+.page__footer footer {
+  margin-top: 1em;
+  margin-bottom: 1em;
+  padding: 0 0.5em 0;
+}
+
+/*
+   Page layout: no right-hand gutter reserved for a right sidebar
+   ========================================================================== */
+
+.page,
+.archive {
+  @include breakpoint($large) {
+    padding-inline-end: 0;
+  }
+}
+
+.page .page__inner-wrap {
+  margin-top: 0;
+}
+
+.page__lead {
+  width: calc(100% - #{$right-sidebar-width-narrow});
+}
+
+.page__hero--overlay {
+  margin-bottom: 1em;
+}
+
+/*
+   Page content
+   ========================================================================== */
+
+.page__content {
+  /* left indent for body text; research/teaching pages indent by 1em */
+  --leftmarg: 0em;
+
+  h2 {
+    border-bottom-width: 2px;
+    margin-top: 1em;
+  }
+
+  h1 {
+    text-align: center;
+
+    &:not(:nth-of-type(1)) {
+      margin-top: 1em;
+    }
+  }
+
+  h1,
+  h2 {
+    margin-bottom: 0.25em;
+  }
+
+  p,
+  li,
+  dl,
+  pre,
+  code,
+  dt,
+  dd,
+  .small,
+  :not(pre) > code {
+    margin-left: var(--leftmarg);
+  }
+
+  /* undo the theme's pull-up of citations that follow a blockquote */
+  blockquote + .small {
+    margin-top: 0;
+    padding-inline-start: 0;
+  }
+
+  h4,
+  h5,
+  h6 {
+    margin-left: var(--leftmarg);
+    margin-top: 1em;
+  }
+
+  li details p {
+    font-size: $type-size-7;
+  }
+
+  ul ul {
+    margin-left: -2.5em;
+  }
+}
+
+.layout--research .page__content,
+.layout--teaching .page__content {
+  --leftmarg: 1em;
+}
+
+/* collapsible <details> blocks */
+summary {
+  cursor: pointer;
+  position: relative;
+}
+
+summary::marker {
+  color: $marker-color;
+  font-size: $type-size-4;
+}
+
+summary::-webkit-details-marker {
+  color: $marker-color;
+  font-size: $type-size-4;
+}
+
+/* blockquotes */
+.page__content blockquote {
+  margin-left: var(--leftmarg);
+  margin-block: 1em;
+  padding-left: 0.5em;
+  padding-block: 0;
+  padding-right: 0;
+  border-left: 0.5em solid $primary-color;
+  font-style: italic;
+  font-size: $type-size-6;
+
+  p {
+    margin: 0;
+    padding-top: 0;
+    padding-bottom: 0;
+    padding-right: 0;
+    padding-left: 0.5em;
+  }
+}
+
+.page__content blockquote cite {
+  display: block;
+  padding-right: 1.5em;
+  margin-top: 0.25em;
+  font-style: normal;
+  text-align: right;
+  color: #333;
+}
+
+/* the theme's `.page__content :first-child { margin-top: 0 }` would otherwise
+   win when a citation is the first element inside a blockquote */
+.page__content blockquote > cite:first-child {
+  margin-top: 0.25em;
+}
+
+.page__content blockquote cite::before {
+  padding-inline-end: 2.5px;
+  content: "\2014 \00A0"; /* em dash + non-breaking space */
+}
+
+/* side-by-side quotes */
+.page__content .quote__container {
+  display: flex;
+  flex-wrap: nowrap;
+  flex-direction: row;
+  gap: 0px;
+  margin-left: var(--leftmarg);
+  margin-block: 0.5em;
+}
+
+.page__content .quote__container .quote__minipage {
+  flex: 1;
+  margin-left: 0;
+  margin-right: 0;
+  margin-block: 0;
+  padding: 0;
+  font-size: $type-size-6;
+}
+
+.page__content .quote__container .quote__minipage blockquote {
+  margin-top: 0.5em;
+  margin-bottom: 0em;
+  padding-block: 0em;
+  padding-inline: 0em;
+  border-left: 0;
+  font-style: italic;
+  font-size: 1em;
+}
+
+.page__content .quote__container .quote__minipage blockquote cite {
+  display: block;
+  font-style: normal;
+  text-align: right;
+}
+
+.page__content .quote__container .quote__minipage blockquote cite::before {
+  content: "\2014 \00A0";
+}
+
+/*
+   Sidebar
+   ========================================================================== */
+
+.sidebar {
+  @include breakpoint($large) {
+    opacity: 1;
+  }
+
+  p,
+  li {
+    margin-bottom: 10px;
+  }
+
+  a {
+    color: #007acc;
+    text-decoration: none;
+
+    &:hover {
+      text-decoration: underline;
+      color: #005f99;
+    }
+  }
+}
+
+/* keep the theme's inherited colour for author-profile links */
+.author__content a,
+.author__urls a {
+  color: inherit;
+}
+
+.layout--research .sidebar > * {
+  margin-top: 0em;
+  margin-bottom: 1em;
+}
+
+/* icon bullets for the research (file icon) and teaching (cap icon) sidebars */
+@mixin sidebar-icon-bullets($icon) {
+  p,
+  li {
+    ul {
+      list-style: none;
+      padding-left: 0;
+
+      li {
+        position: relative;
+        padding-left: 25px;
+
+        &:before {
+          font-family: "Font Awesome 7 Free";
+          font-weight: 900;
+          content: $icon;
+          position: absolute;
+          left: 0;
+          top: 0;
+          color: $secondary-color;
+        }
+      }
+    }
+  }
+}
+
+.layout--research .sidebar {
+  @include sidebar-icon-bullets("\f15c");
+}
+
+.layout--teaching .sidebar {
+  @include sidebar-icon-bullets("\f19d");
+}
+
+.author__avatar img {
+  max-width: 200px;
+  min-width: 150px;
+  border-radius: 75%;
+}
