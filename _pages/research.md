@@ -2,6 +2,9 @@
 layout: research
 permalink: /research/
 title: "Research"
+header:
+    overlay_image: /assets/images/airplane_wing_sunset.jpg
+    overlay_filter: 0.2
 sidebar:
   title: "Research"
   nav: sidebar-research
