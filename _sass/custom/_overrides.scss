@@ -369,3 +369,10 @@ summary::-webkit-details-marker {
   min-width: 150px;
   border-radius: 75%;
 }
+
+
+
+.page__hero--overlay {
+  background-position: center 60%;  /* 0% = top, 50% = center, 100% = bottom */
+}
+
