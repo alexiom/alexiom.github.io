@@ -342,7 +342,7 @@ defaults:
       header:
         og_image: /assets/images/default_headshot.png
         teaser: /assets/images/default_headshot.png
-        overlay_image: /assets/images/default_header.png
+        overlay_image: /assets/images/andra-c-taylor-jr-JbrFSXjST7Q-unsplash.jpg
   - scope:
       path: ""
       type: papers
