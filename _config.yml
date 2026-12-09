@@ -343,6 +343,7 @@ defaults:
         og_image: /assets/images/default_headshot.png
         teaser: /assets/images/default_headshot.png
         overlay_image: /assets/images/andra-c-taylor-jr-JbrFSXjST7Q-unsplash.jpg
+        overlay_filter: 0.2
   - scope:
       path: ""
       type: papers
