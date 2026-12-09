@@ -1,7 +1,7 @@
 ---
 layout: research
 permalink: /research/
-class: research-page
+classes: research-page
 title: "Research"
 header:
     overlay_image: /assets/images/airplane_wing_sunset.jpg
