@@ -33,7 +33,6 @@ sidebar:
 
 <ul>
 	<li><a href="papers/endogenous-electricity-storage-long-run/"><strong>"Endogenous Use of Electricity Storage in the Long Run"</strong></a> with Hannah Rubenstein, Drew Van Kuiken, Jonathan W. Williams, and Andrew J. Yates.
-	<!--
 			<ul style="list-style-type: none"> 
 			<li>
 				<details>
@@ -43,7 +42,6 @@ sidebar:
 				</details>
 			</li>
 		</ul>
-	-->
 	</li>
 	<li><a href="/papers/revenue-management-with-reallocation/"><strong>"Revenue Management with Reallocation"</strong></a> with Garrett Scott and Jonathan W. Williams. 
 	<ul style="list-style-type: none"> 
