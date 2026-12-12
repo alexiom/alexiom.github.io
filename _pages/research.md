@@ -32,6 +32,19 @@ sidebar:
 ## Working Papers
 
 <ul>
+	<li><a href="papers/endogenous-electricity-storage-long-run/"><strong>"Endogenous Use of Electricity Storage in the Long Run"</strong></a> with Hannah Rubenstein, Drew Van Kuiken, Jonathan W. Williams, and Andrew J. Yates.
+	<!--
+			<ul style="list-style-type: none"> 
+			<li>
+				<details>
+				<summary><strong>Abstract</strong></summary>
+				<p> We study the role of electricity storage in a long-run equilibrium model with multiple storage technologies and region-specific renewable resources. Varying storage costs and  efficiency as well as policy across a rich set of simulations, we characterize storage regimes, substitution patterns,  and emissions impacts. A central result is that the temporal pattern of storage use is an equilibrium outcome rather than being fixed by technological characteristics; both short- and long-duration storage are commonly used for relatively short-term arbitrage. Nevertheless, technological differences shape the extent to which one type of storage can substitute for another.
+				</p>
+				</details>
+			</li>
+		</ul>
+	-->
+	</li>
 	<li><a href="/papers/revenue-management-with-reallocation/"><strong>"Revenue Management with Reallocation"</strong></a> with Garrett Scott and Jonathan W. Williams. 
 	<ul style="list-style-type: none"> 
 			<li>
@@ -58,6 +71,22 @@ sidebar:
 
 
 ## Works in Progress
+<ul>
+	<li><strong> "Consideration Sets with Intertemporally Related Goods: Evidence from an Airline"</strong>
+	<!-- 
+		<ul style="list-style-type: none"> 
+			<li>
+				<details>
+				<summary><strong>Abstract</strong></summary>
+				<p> 
+					ABSTRACT HERE!
+				</p>
+				</details>
+			</li>
+		</ul>
+	-->
+	</li>
+</ul>
 <ul>
 	<li><strong>"Personalized Pricing in the Airline Industry"</strong> with Andrii Babii, Garrett Scott, and Jonathan W. Williams.
 	<!--
